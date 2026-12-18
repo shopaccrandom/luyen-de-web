@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Luyện Đề HSA — Đề 1 &amp; Đề 2 (354 Câu)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brand-home" role="button" tabindex="0" title="Về trang chủ">
+          <div class="brand-logo">HSA</div>
+          <div class="brand-text">
+            <span class="brand-title">Phòng Luyện Đề HSA</span>
+            <span class="brand-sub">Ngân hàng 354 câu • Đề 1 (304) &amp; Đề 2 (50)</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div id="exam-hud" class="exam-hud hidden">
+            <div class="hud-pill" id="hud-progress">Câu 1/40</div>
+            <div class="hud-pill hud-score hidden" id="hud-score">0 đúng</div>
+            <div class="hud-pill hud-timer hidden" id="hud-timer">40:00</div>
+          </div>
+          <button id="btn-theme" class="icon-btn" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện">
+            <span id="theme-icon">☀️</span>
+          </button>
+        </div>
+      </div>
+      <div id="progress-track" class="progress-track hidden">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- LOBBY VIEW -->
+    <main id="lobby-view" class="container lobby-view">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <span class="hero-badge">Đề 1 + Đề 2 • Đáp án &amp; Giải thích chi tiết</span>
+          <h1>Luyện đề riêng, trộn ngẫu nhiên &amp; bốc số câu cân bằng</h1>
+          <p>
+            Tổng hợp 354 câu chuẩn hóa từ Đề 1 (Tổng hợp Đề Leak HSA) và Đề 2 (Tư duy định tính Thầy Linh - LĐ 1).
+            Chọn làm riêng từng đề, trộn ngẫu nhiên toàn bộ hoặc bốc cân 50/50 giữa các đề.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span class="stat-num" id="stat-total">354</span>
+            <span class="stat-label">Tổng ngân hàng</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="stat-mastered">0</span>
+            <span class="stat-label">Đã làm đúng</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num stat-warn" id="stat-wrong">0</span>
+            <span class="stat-label">Câu cần ôn lại</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num stat-amber" id="stat-saved">0</span>
+            <span class="stat-label">Đã đánh dấu</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="setup-grid">
+        <!-- Left: Exam & Topic Selection -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>1. Phân loại đề &amp; Nguồn câu hỏi</h2>
+            <span class="panel-hint">Chọn đề muốn luyện</span>
+          </div>
+          <div class="topic-list" id="exam-source-list">
+            <label class="topic-item active">
+              <input type="radio" name="examSource" value="de1" checked />
+              <div class="topic-info">
+                <span class="topic-name">📘 Đề 1 — Tổng hợp Đề Leak HSA</span>
+                <span class="topic-desc">Từ vựng, thành ngữ, tìm lỗi sai, điền từ</span>
+              </div>
+              <span class="topic-count" data-exam-count="de1">304</span>
+            </label>
+
+            <label class="topic-item">
+              <input type="radio" name="examSource" value="de2" />
+              <div class="topic-info">
+                <span class="topic-name">📗 Đề 2 — Tư duy định tính (Thầy Linh LĐ 1)</span>
+                <span class="topic-desc">Câu 51–100 chuẩn cấu trúc HSA kèm đọc hiểu</span>
+              </div>
+              <span class="topic-count" data-exam-count="de2">50</span>
+            </label>
+
+            <label class="topic-item">
+              <input type="radio" name="examSource" value="balanced" />
+              <div class="topic-info">
+                <span class="topic-name">⚖️ Trộn cân bằng (50% Đề 1 + 50% Đề 2)</span>
+                <span class="topic-desc">Bốc số câu chia đều từ cả 2 đề rồi xáo trộn</span>
+              </div>
+              <span class="topic-count" data-exam-count="all">354</span>
+            </label>
+
+            <label class="topic-item">
+              <input type="radio" name="examSource" value="all" />
+              <div class="topic-info">
+                <span class="topic-name">🎲 Trộn ngẫu nhiên tất cả các đề</span>
+                <span class="topic-desc">Bốc ngẫu nhiên từ toàn bộ kho 354 câu</span>
+              </div>
+              <span class="topic-count" data-exam-count="all">354</span>
+            </label>
+
+            <label class="topic-item topic-special">
+              <input type="radio" name="examSource" value="wrong" />
+              <div class="topic-info">
+                <span class="topic-name">Ôn lại các câu đã làm sai</span>
+                <span class="topic-desc">Tự động xóa khỏi danh sách khi làm đúng lại</span>
+              </div>
+              <span class="topic-count badge-warn" id="topic-wrong-count">0</span>
+            </label>
+
+            <label class="topic-item topic-special">
+              <input type="radio" name="examSource" value="saved" />
+              <div class="topic-info">
+                <span class="topic-name">Các câu đã đánh dấu (★)</span>
+                <span class="topic-desc">Danh sách câu bạn ghim để xem lại</span>
+              </div>
+              <span class="topic-count badge-amber" id="topic-saved-count">0</span>
+            </label>
+          </div>
+
+          <div class="config-block" id="section-filter-block" style="margin-top: 18px; margin-bottom: 0;">
+            <label class="config-label">Lọc thêm theo dạng bài (tùy chọn)</label>
+            <div class="chip-group" id="section-chips">
+              <button type="button" class="chip active" data-sec="all">Tất cả dạng</button>
+              <button type="button" class="chip" data-sec="I">I. Không cùng nhóm</button>
+              <button type="button" class="chip" data-sec="II">II. Trái/Đồng &amp; Điền từ</button>
+              <button type="button" class="chip" data-sec="III">III. Tìm lỗi sai</button>
+              <button type="button" class="chip" data-sec="IV">IV. Điền từ / Đọc hiểu</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Configuration -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>2. Bốc số câu &amp; Xáo trộn</h2>
+            <span class="panel-hint">Tùy chỉnh linh hoạt</span>
+          </div>
+
+          <div class="config-block">
+            <label class="config-label">Số lượng câu hỏi (bốc nhanh hoặc tự nhập)</label>
+            <div class="chip-group" id="count-chips">
+              <button type="button" class="chip" data-val="10">10 câu</button>
+              <button type="button" class="chip" data-val="20">20 câu</button>
+              <button type="button" class="chip active" data-val="40">40 câu</button>
+              <button type="button" class="chip" data-val="50">50 câu</button>
+              <button type="button" class="chip" data-val="100">100 câu</button>
+              <button type="button" class="chip" data-val="all">Tất cả</button>
+            </div>
+            <div class="custom-count-row">
+              <label for="custom-count-input" class="custom-count-label">Hoặc nhập số câu muốn bốc:</label>
+              <input type="number" id="custom-count-input" min="1" max="354" placeholder="VD: 25" />
+            </div>
+          </div>
+
+          <div class="config-block">
+            <label class="config-label">Chế độ làm bài</label>
+            <div class="mode-grid">
+              <label class="mode-card active">
+                <input type="radio" name="mode" value="practice" checked />
+                <span class="mode-title">⚡ Luyện tập</span>
+                <span class="mode-desc">Chọn xong hiện đáp án &amp; giải thích ngay lập tức.</span>
+              </label>
+              <label class="mode-card">
+                <input type="radio" name="mode" value="exam" />
+                <span class="mode-title">⏱️ Thi thử</span>
+                <span class="mode-desc">Tính giờ làm bài, nộp bài để chấm điểm tổng kết.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="config-block">
+            <label class="config-label">Tùy chọn xáo trộn</label>
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <div>
+                  <span class="toggle-title">Xáo trộn thứ tự câu hỏi</span>
+                  <span class="toggle-desc">Tắt đi nếu muốn làm đúng thứ tự đề gốc</span>
+                </div>
+                <input type="checkbox" id="opt-shuffle-q" checked />
+                <span class="switch"></span>
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <span class="toggle-title">Xáo trộn đáp án A / B / C / D</span>
+                  <span class="toggle-desc">Tránh học vẹt vị trí đáp án</span>
+                </div>
+                <input type="checkbox" id="opt-shuffle-o" checked />
+                <span class="switch"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="start-actions">
+            <button id="btn-start" class="btn-primary btn-lg" type="button">
+              Bắt đầu luyện đề →
+            </button>
+            <button id="btn-reset-history" class="btn-ghost" type="button">
+              Đặt lại lịch sử
+            </button>
+          </div>
+          <p id="lobby-error" class="error-msg hidden"></p>
+        </section>
+      </div>
+    </main>
+
+    <!-- EXAM ROOM VIEW -->
+    <main id="exam-view" class="container exam-view hidden">
+      <div class="exam-layout">
+        <!-- Main Question Column -->
+        <section class="question-stage">
+          <div class="question-card">
+            <div class="q-meta">
+              <div class="q-badges">
+                <span class="badge badge-primary" id="q-index-badge">Câu 1</span>
+                <span class="badge badge-exam" id="q-exam-badge">Đề 1</span>
+                <span class="badge badge-muted" id="q-orig-badge">Câu gốc #1</span>
+                <span class="badge badge-section" id="q-section-badge">Phần I</span>
+                <span class="badge badge-tag hidden" id="q-tag-badge"></span>
+              </div>
+              <button id="btn-bookmark" class="bookmark-btn" type="button" title="Đánh dấu câu này">
+                ☆ Đánh dấu
+              </button>
+            </div>
+
+            <div id="q-passage" class="q-passage hidden"></div>
+            <div class="q-prompt" id="q-prompt"></div>
+            <p class="q-note hidden" id="q-note"></p>
+
+            <div class="options-list" id="options-list"></div>
+
+            <div id="explanation-box" class="explanation-box hidden">
+              <div class="exp-header">
+                <span id="exp-status" class="exp-status"></span>
+              </div>
+              <div id="exp-text" class="exp-text"></div>
+            </div>
+
+            <div class="q-footer">
+              <button id="btn-prev" class="btn-secondary" type="button">← Câu trước</button>
+              <div class="kbd-hint">Phím tắt: <kbd>1-4</kbd> chọn • <kbd>←</kbd> <kbd>→</kbd> chuyển câu</div>
+              <button id="btn-next" class="btn-primary" type="button">Câu tiếp theo →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Question Palette Sidebar -->
+        <aside class="palette-sidebar">
+          <div class="palette-card">
+            <div class="palette-header">
+              <h3>Bảng câu hỏi</h3>
+              <span id="palette-summary" class="palette-summary">0/40</span>
+            </div>
+            <div class="palette-grid" id="palette-grid"></div>
+            <div class="palette-legend">
+              <span><i class="dot dot-answered"></i> Đã làm</span>
+              <span><i class="dot dot-correct"></i> Đúng</span>
+              <span><i class="dot dot-wrong"></i> Sai</span>
+              <span><i class="dot dot-saved"></i> Đánh dấu</span>
+            </div>
+            <div class="palette-actions">
+              <button id="btn-submit-exam" class="btn-primary full-width" type="button">
+                Nộp bài &amp; Xem kết quả
+              </button>
+              <button id="btn-exit-exam" class="btn-ghost full-width" type="button">
+                Thoát về sảnh
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- RESULT & REVIEW VIEW -->
+    <main id="result-view" class="container result-view hidden">
+      <section class="result-hero">
+        <div class="score-ring-wrap">
+          <div class="score-circle">
+            <span class="score-big" id="res-score">0/0</span>
+            <span class="score-pct" id="res-pct">0%</span>
+          </div>
+        </div>
+        <div class="result-summary">
+          <h2 id="res-title">Hoàn thành bài luyện!</h2>
+          <p id="res-subtitle" class="res-subtitle"></p>
+          <div class="res-metrics">
+            <div class="metric-pill">✅ Đúng: <strong id="res-correct">0</strong></div>
+            <div class="metric-pill">❌ Sai: <strong id="res-wrong">0</strong></div>
+            <div class="metric-pill">⏭️ Bỏ qua: <strong id="res-skipped">0</strong></div>
+            <div class="metric-pill">⏱️ Thời gian: <strong id="res-time">00:00</strong></div>
+          </div>
+          <div class="res-actions">
+            <button id="btn-retry-shuffle" class="btn-primary" type="button">Làm lại (Xáo trộn mới)</button>
+            <button id="btn-retry-wrong" class="btn-secondary" type="button">Ôn các câu vừa sai</button>
+            <button id="btn-back-lobby" class="btn-ghost" type="button">Về sảnh chính</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel review-panel">
+        <div class="panel-header review-header">
+          <h2>Chi tiết đáp án &amp; giải thích</h2>
+          <div class="chip-group" id="review-filters">
+            <button type="button" class="chip active" data-filter="all">Tất cả</button>
+            <button type="button" class="chip" data-filter="wrong">Chỉ câu sai</button>
+            <button type="button" class="chip" data-filter="correct">Chỉ câu đúng</button>
+            <button type="button" class="chip" data-filter="saved">Đã đánh dấu</button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
